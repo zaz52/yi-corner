@@ -21,7 +21,7 @@ import {
   Trophy,
   Wrench,
   Clapperboard,
-  Bitcoin,
+  Coffee,
   Star,
 } from 'lucide-react';
 import { defaultProjects as projects } from './data/siteProjects';
@@ -773,8 +773,8 @@ export default function App() {
                 进店看看 <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </a>
-            {/* 其他四张 */}
-            <div className="grid gap-5 md:grid-cols-2">
+            {/* 其他三张 */}
+            <div className="grid gap-5 md:grid-cols-3">
             {/* 苹果共享ID */}
             <a
               href="https://id.qianyuwing.com/"
@@ -830,25 +830,6 @@ export default function App() {
               </div>
               <span className="relative mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-extrabold">
                 去下载 <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </span>
-            </a>
-            {/* 懒大王造物局 */}
-            <a
-              href="https://web3.coffee/lyy"
-              target="_blank"
-              rel="noreferrer"
-              className="group relative flex flex-col overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-amber-700 via-[#8b5e3c] to-stone-900 p-7 text-white shadow-xl shadow-amber-200 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-amber-200"
-            >
-              <div className="pointer-events-none absolute -right-12 -top-12 size-48 rounded-full bg-white/15 blur-2xl" />
-              <div className="relative">
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-bold backdrop-blur-sm">
-                  ☕ Web3 主页
-                </div>
-                <h3 className="mt-3 text-xl font-extrabold tracking-tight">懒大王造物局</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/85">我的 Web3Coffee 个人主页与 3D 独立空间。</p>
-              </div>
-              <span className="relative mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-extrabold">
-                打开主页 <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </a>
             </div>
@@ -1136,20 +1117,20 @@ export default function App() {
             <p className="text-xs text-slate-500">一隅之地 · Crafted with Motion & React</p>
           </div>
         </footer>
-        {/* 悬浮侧边栏：芊羽Wing */}
+        {/* 悬浮侧边栏：懒大王造物局（右侧） */}
         <a
-          href="https://qianyuwing.com/"
+          href="https://web3.coffee/lyy"
           target="_blank"
           rel="noreferrer"
-          title="芊羽Wing · 币圈工具与交易学习导航"
-          className="group fixed left-0 top-1/2 z-40 hidden w-[52px] -translate-y-1/2 items-center gap-3 overflow-hidden rounded-r-2xl border border-white/70 bg-white/60 py-3 pl-3 shadow-lg shadow-indigo-100 backdrop-blur-xl transition-all duration-300 hover:w-[216px] hover:bg-white/85 sm:flex"
+          title="懒大王造物局 · Web3Coffee 个人主页与 3D 独立空间"
+          className="group fixed right-0 top-1/2 z-40 flex -translate-y-1/2 items-center gap-3 rounded-l-2xl border border-white/70 bg-white/70 py-3 pl-3 pr-4 shadow-lg shadow-amber-100 backdrop-blur-xl transition-all duration-300 hover:bg-white/90 hover:pr-6"
         >
-          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-md shadow-orange-200">
-            <Bitcoin size={16} />
+          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-amber-700 via-[#8b5e3c] to-stone-900 text-white shadow-md shadow-amber-200">
+            <Coffee size={18} />
           </span>
-          <span className="whitespace-nowrap opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-            <span className="block text-sm font-extrabold text-slate-800">芊羽Wing</span>
-            <span className="block text-[11px] font-semibold text-slate-500">币圈工具与交易导航</span>
+          <span className="whitespace-nowrap">
+            <span className="block text-sm font-extrabold text-slate-800">懒大王造物局</span>
+            <span className="block text-[11px] font-semibold text-slate-500">☕ Web3 主页 · 3D 空间</span>
           </span>
         </a>
         <MusicPlayer />
