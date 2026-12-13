@@ -798,7 +798,7 @@ function Home() {
 }
 
 export default function App() {
-  const classic = new URLSearchParams(window.location.search).get('view') === 'classic';
-  if (classic) return <ClassicApp />;
-  return <Home />;
+  const view = new URLSearchParams(window.location.search).get('view');
+  if (view === 'lusion') return <Home />;
+  return <ClassicApp />;
 }
