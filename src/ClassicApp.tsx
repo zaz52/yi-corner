@@ -829,6 +829,25 @@ export default function App() {
                 去下载 <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </a>
+            {/* 懒大王造物局 */}
+            <a
+              href="https://web3.coffee/lyy"
+              target="_blank"
+              rel="noreferrer"
+              className="group relative flex flex-col overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-amber-700 via-[#8b5e3c] to-stone-900 p-7 text-white shadow-xl shadow-amber-200 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-amber-200"
+            >
+              <div className="pointer-events-none absolute -right-12 -top-12 size-48 rounded-full bg-white/15 blur-2xl" />
+              <div className="relative">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-bold backdrop-blur-sm">
+                  ☕ Web3 主页
+                </div>
+                <h3 className="mt-3 text-xl font-extrabold tracking-tight">懒大王造物局</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/85">我的 Web3Coffee 个人主页与 3D 独立空间。</p>
+              </div>
+              <span className="relative mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-extrabold">
+                打开主页 <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+            </a>
             </div>
           </div>
         </section>
