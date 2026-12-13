@@ -22,17 +22,20 @@ import {
   Wrench,
   Clapperboard,
   Bitcoin,
+  Star,
 } from 'lucide-react';
 import { defaultProjects as projects } from './data/siteProjects';
 import { defaultContacts as contacts } from './data/siteContacts';
 import { cinemaPoster } from './data/cinemaPoster';
 import { toolbox } from './data/toolbox';
+import { githubTools } from './data/githubTools';
 
 /* ================= 数据 ================= */
 
 const NAV = [
   { label: '作品', href: '#projects' },
   { label: '工具箱', href: '#toolbox' },
+  { label: '收藏', href: '#github-tools' },
   { label: '关于', href: '#about' },
   { label: '联系', href: '#contact' },
 ];
@@ -971,6 +974,39 @@ export default function App() {
           </div>
         </section>
 
+
+        {/* GitHub 收藏 */}
+        <section id="github-tools" className="space-y-6 scroll-mt-28">
+          <SectionHead icon={<Star size={18} />} zh="GitHub 收藏" en="STARRED & FORKED" note="我星标和 Fork 的 120 个工具 · 分类整理" />
+          <div className="space-y-5">
+            {githubTools.map((cat) => (
+              <div key={cat.name} className={`${glass} rounded-[1.75rem] p-6`}>
+                <div className="mb-4 flex items-center gap-2">
+                  <span className="text-xl">{cat.emoji}</span>
+                  <h3 className="text-base font-extrabold tracking-tight text-slate-800">{cat.name}</h3>
+                  <span className="rounded-full bg-white/70 px-2 py-0.5 text-[11px] font-bold text-slate-400">{cat.tools.length} 款</span>
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  {cat.tools.map((t) => (
+                    <a key={t.url} href={t.url} target="_blank" rel="noreferrer"
+                      className="group rounded-2xl border border-white/60 bg-white/50 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/80 hover:shadow-lg hover:shadow-indigo-100">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <div className="text-sm font-extrabold tracking-tight text-slate-800">{t.name}</div>
+                          {t.badge !== 'fork' && <span className="rounded-full bg-amber-100 px-1.5 py-px text-[10px] font-bold text-amber-600">⭐ 星标</span>}
+                          {t.badge !== 'star' && <span className="rounded-full bg-sky-100 px-1.5 py-px text-[10px] font-bold text-sky-600">🍴 Fork</span>}
+                        </div>
+                        <ExternalLink size={13} className="mt-0.5 shrink-0 text-slate-300 transition-colors group-hover:text-indigo-500" />
+                      </div>
+                      <p className="mt-1.5 text-xs leading-relaxed text-slate-500">{t.desc}</p>
+                      {t.stars && t.stars !== '0' && <div className="mt-2 text-[11px] font-bold text-slate-400">★ {t.stars}</div>}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {/* 小游戏 */}
         <section id="games" className="space-y-6 scroll-mt-28">
