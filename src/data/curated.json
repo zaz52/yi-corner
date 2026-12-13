@@ -10,7 +10,8 @@
       "周易",
       "Cloudflare"
     ],
-    "type": "东方术数 + AI 问事平台"
+    "type": "东方术数 + AI 问事平台",
+    "hidden": true
   },
   {
     "desc": "免费、隐私优先的在线简历编辑器，支持 AI 润色、语法检查、本地数据存储和 PDF / JSON 导出。",
@@ -23,7 +24,8 @@
       "本地存储",
       "开源工具"
     ],
-    "type": "AI 简历编辑器"
+    "type": "AI 简历编辑器",
+    "hidden": true
   },
   {
     "desc": "把 PDF、DOCX、URL 或 Markdown 转成真正可编辑的 PowerPoint，保留原生形状、图表、讲稿和模板风格。",
@@ -49,7 +51,8 @@
       "健康关怀",
       "适老化"
     ],
-    "type": "长辈健康关怀小程序界面"
+    "type": "长辈健康关怀小程序界面",
+    "hidden": true
   },
   {
     "desc": "沉淀学习资源、设计素材、工具文件和项目资料的云端入口，方便集中整理、检索和分享。",
@@ -88,7 +91,8 @@
       "UI",
       "Tooling"
     ],
-    "type": "自动化工具二次开发"
+    "type": "自动化工具二次开发",
+    "hidden": true
   },
   {
     "desc": "面向小说创作流程的工作台项目，用于沉淀写作、设定、素材和内容生产相关能力。",
@@ -101,7 +105,8 @@
       "Writing",
       "Workbench"
     ],
-    "type": "TypeScript 创作工具"
+    "type": "TypeScript 创作工具",
+    "hidden": true
   },
   {
     "desc": "用于个人穿搭、眼镜、色彩诊断、发型和形象升级报告的 Agent skill 与提示词集合。",
@@ -114,7 +119,8 @@
       "Style",
       "Prompt"
     ],
-    "type": "Agent 形象升级提示词"
+    "type": "Agent 形象升级提示词",
+    "hidden": true
   },
   {
     "desc": "为 AI Agent 提供跨平台读取和搜索能力，覆盖 Twitter、Reddit、YouTube、GitHub、Bilibili、小红书等公开信息源。",
