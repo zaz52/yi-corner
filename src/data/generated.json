@@ -1,5 +1,16 @@
 [
   {
+    "name": "prompt-site",
+    "type": "GitHub 开源项目",
+    "desc": "做图/做视频提示词聚合站 prompt.lyyhome.cv",
+    "href": "https://github.com/zaz52/prompt-site",
+    "tags": [
+      "Python"
+    ],
+    "featured": false,
+    "github": "https://github.com/zaz52/prompt-site"
+  },
+  {
     "name": "cangbai-cinema",
     "type": "GitHub 开源项目",
     "desc": "苍柏 CINEMA：Cloudflare Workers + D1 影视搜索、授权源管理与在线播放网站",
