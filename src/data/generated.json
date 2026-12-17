@@ -11,6 +11,17 @@
     "github": "https://github.com/zaz52/prompt-site"
   },
   {
+    "name": "lazyking-viral-lab",
+    "type": "GitHub 开源项目",
+    "desc": "懒大王爆款实验室 · 找对标/拆爆款/账号体检/出选题/自动封面",
+    "href": "https://github.com/zaz52/lazyking-viral-lab",
+    "tags": [
+      "HTML"
+    ],
+    "featured": false,
+    "github": "https://github.com/zaz52/lazyking-viral-lab"
+  },
+  {
     "name": "cangbai-cinema",
     "type": "GitHub 开源项目",
     "desc": "苍柏 CINEMA：Cloudflare Workers + D1 影视搜索、授权源管理与在线播放网站",
