@@ -96,10 +96,10 @@ function AboutContent() {
         />
         <div>
           <h1 className="text-[26px] sm:text-4xl font-black leading-tight text-slate-900">
-            复古科技，青春自然。
+            懒羊羊
           </h1>
           <p className="mt-1 text-sm font-bold text-slate-400 tracking-widest">
-            壹隅 YI CORNER · 懒羊羊的电脑
+            壹隅 YI CORNER
           </p>
         </div>
       </div>
