@@ -3,6 +3,7 @@ import { defaultProjects as projects } from './data/siteProjects';
 import { toolbox } from './data/toolbox';
 import { githubTools } from './data/githubTools';
 import { cinemaPoster } from './data/cinemaPoster';
+import { avatarImg } from './data/avatar';
 import contactsData from './data/contacts.json';
 import curated from './data/curated.json';
 
@@ -23,7 +24,7 @@ interface WinDef {
 }
 
 const WINDOWS: WinDef[] = [
-  { id: 'about', title: '关于苍柏.txt', emoji: '🕶️', w: 620, x: 56, y: 64 },
+  { id: 'about', title: '关于懒羊羊.txt', emoji: '🐑', w: 620, x: 56, y: 64 },
   { id: 'cinema', title: '苍柏影院.mp4', emoji: '🎬', w: 520, x: 720, y: 88, dark: true },
   { id: 'projects', title: '我的作品', emoji: '📂', w: 640, x: 150, y: 430 },
   { id: 'toolbox', title: '工具箱', emoji: '🧰', w: 600, x: 240, y: 120 },
@@ -89,8 +90,8 @@ function AboutContent() {
     <div className="p-6 sm:p-8">
       <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5">
         <img
-          src="/avatar.jpg"
-          alt="苍柏"
+          src={avatarImg}
+          alt="懒羊羊"
           className="size-20 sm:size-24 rounded-3xl object-cover shadow-lg"
         />
         <div>
@@ -98,16 +99,16 @@ function AboutContent() {
             复古科技，青春自然。
           </h1>
           <p className="mt-1 text-sm font-bold text-slate-400 tracking-widest">
-            壹隅 YI CORNER · 苍柏的电脑
+            壹隅 YI CORNER · 懒羊羊的电脑
           </p>
         </div>
       </div>
       <p className="mt-5 leading-8 text-slate-600">
-        我是苍柏，做 GEO、玩 AI、写 X。欢迎来到我的桌面——小店、影院、作品和收藏的工具都在这儿，
+        我是懒羊羊，做 GEO、玩 AI、写 X。欢迎来到我的桌面——小店、影院、作品和收藏的工具都在这儿，
         窗口能拖、图标能点，Dock 里有我的联系方式。这不是一个网站，这是我的电脑，随便玩。
       </p>
       <div className="mt-5 flex flex-wrap gap-2">
-        {['GEO 从业者', 'AI 工具玩家', 'X @ailyy888', 'GitHub zaz52', '懒大王造物局局长'].map((t) => (
+        {['GEO 从业者', 'AI 工具玩家', 'X @ailyy888', 'GitHub zaz52', '懒羊羊本羊'].map((t) => (
           <span key={t} className="rounded-full bg-indigo-50 px-3.5 py-1.5 text-[13px] font-extrabold text-indigo-700">
             {t}
           </span>
@@ -608,7 +609,7 @@ export default function DesktopApp() {
   };
 
   const dockApps: { emoji: string; label: string; win?: WinId; href?: string; bg: string }[] = [
-    { emoji: '🕶️', label: '关于苍柏', win: 'about', bg: 'bg-[#7A1F2B]' },
+    { emoji: '🐑', label: '关于懒羊羊', win: 'about', bg: 'bg-[#7A1F2B]' },
     { emoji: '🎬', label: '苍柏影院', win: 'cinema', bg: 'bg-slate-900' },
     { emoji: '📂', label: '我的作品', win: 'projects', bg: 'bg-amber-500' },
     { emoji: '🧰', label: '工具箱', win: 'toolbox', bg: 'bg-teal-600' },
@@ -677,7 +678,7 @@ export default function DesktopApp() {
           onClick={() => openWin('about')}
           className="rounded-lg px-2 py-1 text-[15px] font-black text-slate-900 transition hover:bg-black/5"
         >
-          🕶️ 壹隅
+          🐑 壹隅
         </button>
         {WINDOWS.slice(1, 6).map((w) => (
           <button
