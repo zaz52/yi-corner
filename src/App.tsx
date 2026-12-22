@@ -1,5 +1,5 @@
-import ClassicApp from './ClassicApp';
+import DesktopApp from './DesktopApp';
 
 export default function App() {
-  return <ClassicApp />;
+  return <DesktopApp />;
 }
