@@ -98,9 +98,6 @@ function AboutContent() {
           <h1 className="text-[26px] sm:text-4xl font-black leading-tight text-slate-900">
             懒羊羊
           </h1>
-          <p className="mt-1 text-sm font-bold text-slate-400 tracking-widest">
-            壹隅 YI CORNER
-          </p>
         </div>
       </div>
       <p className="mt-5 leading-8 text-slate-600">
