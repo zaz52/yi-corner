@@ -4,7 +4,7 @@ import { toolbox } from './data/toolbox';
 import { githubTools } from './data/githubTools';
 import { cinemaPoster } from './data/cinemaPoster';
 import { avatarImg } from './data/avatar';
-import { downloads, DOWNLOAD_BASE } from './data/downloads';
+import { downloads, DOWNLOAD_BASE, officialRepos } from './data/downloads';
 import contactsData from './data/contacts.json';
 import curated from './data/curated.json';
 
@@ -569,6 +569,24 @@ function DownloadsContent() {
           </div>
         </div>
       ))}
+      <div>
+        <h3 className="mb-1 text-sm font-black text-slate-800">🐙 GitHub 官方仓库</h3>
+        <p className="mb-2 text-[12px] font-bold text-slate-400">网盘更新不及时时，可前往对应软件的 GitHub 官方仓库获取最新版。</p>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {officialRepos.map((r) => (
+            <a
+              key={r.url}
+              href={r.url}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-extrabold text-slate-700 transition hover:border-sky-300 hover:bg-sky-50"
+            >
+              <span className="truncate">{r.name}</span>
+              <span className="shrink-0 text-slate-300">↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
