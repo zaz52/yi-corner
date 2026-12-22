@@ -659,7 +659,7 @@ export default function DesktopApp() {
             {def.emoji} {def.title}
           </span>
         </header>
-        <div className={mobile ? '' : 'max-h-[68vh] overflow-y-auto'}>{Content()}</div>
+        <div className={mobile ? '' : 'overflow-y-auto'} style={mobile ? undefined : { maxHeight: `max(180px, calc(100vh - ${pos[def.id].y + 160}px))` }}>{Content()}</div>
       </section>
     );
   };
@@ -732,12 +732,6 @@ export default function DesktopApp() {
         </div>
 
         {WINDOWS.map(renderWindow)}
-
-        {!mobile && (
-          <p className="pointer-events-none absolute bottom-28 left-6 z-0 text-sm font-bold text-white/50">
-            窗口可以拖 · 图标点开就进 · 关掉的窗口从 Dock 找回
-          </p>
-        )}
       </main>
 
       {/* Dock */}
