@@ -4,6 +4,7 @@ import { toolbox } from './data/toolbox';
 import { githubTools } from './data/githubTools';
 import { cinemaPoster } from './data/cinemaPoster';
 import { avatarImg } from './data/avatar';
+import { downloads, DOWNLOAD_BASE } from './data/downloads';
 import contactsData from './data/contacts.json';
 import curated from './data/curated.json';
 
@@ -11,7 +12,7 @@ import curated from './data/curated.json';
 
 type WinId =
   | 'about' | 'cinema' | 'projects' | 'toolbox' | 'stars'
-  | 'music' | 'games' | 'guestbook' | 'trash';
+  | 'music' | 'games' | 'guestbook' | 'trash' | 'downloads';
 
 interface WinDef {
   id: WinId;
@@ -33,6 +34,7 @@ const WINDOWS: WinDef[] = [
   { id: 'games', title: '小游戏 — 记忆翻牌', emoji: '🎮', w: 460, x: 420, y: 140 },
   { id: 'guestbook', title: '留言板', emoji: '💬', w: 560, x: 340, y: 110 },
   { id: 'trash', title: '回收站', emoji: '🗑️', w: 420, x: 520, y: 200 },
+  { id: 'downloads', title: '下载中心', emoji: '📥', w: 600, x: 260, y: 100 },
 ];
 
 const DESKTOP_ICONS: { emoji: string; label: string; href?: string; win?: WinId }[] = [
@@ -46,6 +48,7 @@ const DESKTOP_ICONS: { emoji: string; label: string; href?: string; win?: WinId 
   { emoji: '⭐', label: 'GitHub 收藏', win: 'stars' },
   { emoji: '🎮', label: '小游戏', win: 'games' },
   { emoji: '💬', label: '留言板', win: 'guestbook' },
+  { emoji: '📥', label: '下载中心', win: 'downloads' },
   { emoji: '🗑️', label: '回收站', win: 'trash' },
 ];
 
@@ -529,6 +532,47 @@ function TrashContent() {
   );
 }
 
+
+function DownloadsContent() {
+  if (downloads.length === 0)
+    return (
+      <div className="p-10 text-center">
+        <div className="text-5xl">📥</div>
+        <p className="mt-4 font-extrabold text-slate-700">安装包搬运中</p>
+        <p className="mt-1 text-sm font-bold text-slate-400">文件马上就到，稍等一下</p>
+      </div>
+    );
+  return (
+    <div className="space-y-5 p-5">
+      {downloads.map((cat) => (
+        <div key={cat.name}>
+          <h3 className="mb-2 text-sm font-black text-slate-800">
+            {cat.emoji} {cat.name}
+          </h3>
+          <div className="divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white">
+            {cat.files.map((f) => (
+              <a
+                key={f.path}
+                href={DOWNLOAD_BASE + f.path}
+                className="flex items-center justify-between gap-3 px-4 py-3 transition hover:bg-sky-50"
+              >
+                <span className="min-w-0">
+                  <span className="block truncate font-extrabold text-slate-800">{f.name}</span>
+                  {f.note && <span className="block truncate text-[12px] text-slate-400">{f.note}</span>}
+                </span>
+                <span className="flex shrink-0 items-center gap-3">
+                  <span className="text-xs font-bold text-slate-400">{f.size}</span>
+                  <span className="rounded-full bg-sky-600 px-3.5 py-1.5 text-xs font-black text-white">下载</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 const CONTENT: Record<WinId, () => React.ReactNode> = {
   about: AboutContent,
   cinema: CinemaContent,
@@ -539,6 +583,7 @@ const CONTENT: Record<WinId, () => React.ReactNode> = {
   games: GamesContent,
   guestbook: GuestbookContent,
   trash: TrashContent,
+  downloads: DownloadsContent,
 };
 
 /* ---------- 桌面 ---------- */
@@ -549,7 +594,7 @@ export default function DesktopApp() {
   const [wallpaper, setWallpaper] = useState(0);
   const [open, setOpen] = useState<Record<WinId, boolean>>({
     about: true, cinema: true, projects: true, toolbox: false, stars: false,
-    music: false, games: false, guestbook: false, trash: false,
+    music: false, games: false, guestbook: false, trash: false, downloads: false,
   });
   const [minimized, setMinimized] = useState<Partial<Record<WinId, boolean>>>({});
   const [pos, setPos] = useState<Record<WinId, { x: number; y: number }>>(() =>
@@ -613,6 +658,7 @@ export default function DesktopApp() {
     { emoji: '⭐', label: 'GitHub 收藏', win: 'stars', bg: 'bg-blue-600' },
     { emoji: '🎵', label: '音乐', win: 'music', bg: 'bg-rose-500' },
     { emoji: '🎮', label: '小游戏', win: 'games', bg: 'bg-violet-600' },
+    { emoji: '📥', label: '下载中心', win: 'downloads', bg: 'bg-sky-600' },
     { emoji: '💬', label: '留言板', win: 'guestbook', bg: 'bg-emerald-500' },
   ];
 
