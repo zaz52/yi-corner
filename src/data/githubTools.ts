@@ -15,7 +15,7 @@ export interface GithubToolCategory {
 
 /**
  * GitHub 星标 + Fork 收藏（zaz52），按分类整理。
- * 数据抓取于 2026-12-13：星标 112 · Fork 47 · 去重后 120 个。
+ * 数据同步于 2026-12-22：星标 122 · Fork 49 · 去重后 131 个。
  */
 export const githubTools: GithubToolCategory[] = [
   {
@@ -39,6 +39,8 @@ export const githubTools: GithubToolCategory[] = [
       { name: 'MuseConnect', desc: '自托管网关：Muse 接 QQ / Telegram', url: 'https://github.com/znc15/MuseConnect', badge: 'both', stars: '66' },
       { name: 'Muse-app', desc: '用 Muse 云端跑微信，读群聊做日报', url: 'https://github.com/DaBinBinah/Muse-app', badge: 'star', stars: '10' },
       { name: 'TeacherScenarioLab', desc: '多智能体互动课堂，一键沉浸式学习', url: 'https://github.com/zaz52/TeacherScenarioLab', badge: 'fork', stars: '0' },
+      { name: 'mcpfs', desc: 'MCP 文件系统工具，OpenAI 出品', url: 'https://github.com/openai/mcpfs', badge: 'star', stars: '4186' },
+      { name: 'muse-desk', desc: 'Muse 多账号桌面管理器，干净清爽', url: 'https://github.com/Uki1206/muse-desk', badge: 'star', stars: '138' },
     ],
   },
   {
@@ -50,6 +52,8 @@ export const githubTools: GithubToolCategory[] = [
       { name: 'muse2api', desc: '把 Muse 网页封装成 OpenAI 兼容接口', url: 'https://github.com/czg86389-hub/muse2api', badge: 'star', stars: '2174' },
       { name: 'free-LLM', desc: '中国免费大模型领取合集', url: 'https://github.com/DaBinBinah/free-LLM', badge: 'star', stars: '86' },
       { name: 'croli-bridge', desc: 'Croli 反代喜鹊插件，免客户端用额度', url: 'https://github.com/DaBinBinah/croli-bridge', badge: 'star', stars: '18' },
+      { name: 'magnitude', desc: '本地推理引擎，模型摊到 GPU/内存/硬盘上跑', url: 'https://github.com/magnitudedev/magnitude', badge: 'star', stars: '2.4万' },
+      { name: 'voicebox', desc: '开源 AI 语音工作室，克隆/听写/创作', url: 'https://github.com/jamiepine/voicebox', badge: 'star', stars: '6.3万' },
     ],
   },
   {
@@ -77,6 +81,9 @@ export const githubTools: GithubToolCategory[] = [
       { name: 'HuanHua-Canvas', desc: '幻画 AI 绘画画布', url: 'https://github.com/VisualLex/HuanHua-Canvas', badge: 'both', stars: '77' },
       { name: 'video-recreation', desc: '视频复刻技能', url: 'https://github.com/beisedebug/video-recreation', badge: 'both', stars: '32' },
       { name: 'baoyu-design', desc: '本地跑 Claude Design 的 Agent 技能', url: 'https://github.com/zaz52/baoyu-design', badge: 'both', stars: '1' },
+      { name: 'openfilm', desc: '开源 AI 视频 Agent，编码 Agent 变视频 Agent', url: 'https://github.com/openfilm/openfilm', badge: 'star', stars: '1.1万' },
+      { name: 'popost', desc: 'AI 复刻爆款视频和图文，200+ 模板', url: 'https://github.com/PopostAI/popost', badge: 'star', stars: '8675' },
+      { name: 'vane-gpt-image-skills', desc: 'GPT Image 好玩又能用的开源玩法合集', url: 'https://github.com/VaneAi888/vane-gpt-image-skills', badge: 'star', stars: '2600' },
     ],
   },
   {
@@ -103,6 +110,9 @@ export const githubTools: GithubToolCategory[] = [
       { name: 'lieflat-cards', desc: '文字转克制编辑感图文卡片', url: 'https://github.com/larashero3-dotcom/lieflat-cards', badge: 'star', stars: '30' },
       { name: 'yunn-workbench', desc: '本地 AI 内容工作台：RSS 阅读选题草稿', url: 'https://github.com/Yunshiro/yunn-workbench', badge: 'star', stars: '13' },
       { name: 'DouYinSparkFlow', desc: '抖音续火花图形化工具，支持 Docker', url: 'https://github.com/zaz52/DouYinSparkFlow', badge: 'fork', stars: '0' },
+      { name: 'viral-topic-distill', desc: '找爆款出选题，粘贴链接一键复刻', url: 'https://github.com/lonely-dance-lab/viral-topic-distill', badge: 'star', stars: '648' },
+      { name: 'social-account-doctor', desc: '自媒体账号体检+爆款拆解，找对标出仿写稿', url: 'https://github.com/JuneYaooo/social-account-doctor', badge: 'star', stars: '456' },
+      { name: 'wechat-draft-push', desc: '一条命令把文章推进公众号草稿箱', url: 'https://github.com/YeJe-cpu/wechat-draft-push', badge: 'star', stars: '20' },
     ],
   },
   {
@@ -174,6 +184,7 @@ export const githubTools: GithubToolCategory[] = [
       { name: 'CAD-MCP', desc: 'CAD 的 MCP 服务器', url: 'https://github.com/daobataotie/CAD-MCP', badge: 'star', stars: '779' },
       { name: 'pibrowse', desc: '开源浏览器多账号工作区', url: 'https://github.com/aronhy/pibrowse', badge: 'star', stars: '391' },
       { name: 'cad-skills', desc: '让 Agent 学会用 AutoCAD 的技能包', url: 'https://github.com/delancy827/cad-skills', badge: 'star', stars: '178' },
+      { name: 'christmas-tree', desc: '3D 交互圣诞树，手势控制粒子形态', url: 'https://github.com/zaz52/christmas-tree', badge: 'fork', stars: '0' },
     ],
   },
   {

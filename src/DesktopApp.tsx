@@ -626,6 +626,25 @@ export default function DesktopApp() {
     }
   };
 
+  const toggleWin = (id: WinId) => {
+    if (open[id] && !minimized[id]) {
+      setMinimized((m) => ({ ...m, [id]: true }));
+    } else {
+      openWin(id);
+    }
+  };
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      const ids = (Object.keys(open) as WinId[]).filter((id) => open[id] && !minimized[id]);
+      const top = ids[ids.length - 1];
+      if (top) setOpen((o) => ({ ...o, [top]: false }));
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, minimized]);
+
   const onTitleDown = (id: WinId) => (e: React.PointerEvent) => {
     if (mobile) return;
     focus(id);
@@ -704,6 +723,14 @@ export default function DesktopApp() {
           <span className="ml-2 truncate text-sm font-extrabold">
             {def.emoji} {def.title}
           </span>
+          <button
+            aria-label="关闭窗口"
+            title="关闭"
+            onClick={() => setOpen((o) => ({ ...o, [def.id]: false }))}
+            className="ml-auto flex size-7 shrink-0 items-center justify-center rounded-full bg-slate-500/15 text-sm font-black transition hover:bg-rose-500 hover:text-white"
+          >
+            ✕
+          </button>
         </header>
         <div className={mobile ? '' : 'overflow-y-auto'} style={mobile ? undefined : { maxHeight: `max(180px, calc(100vh - ${pos[def.id].y + 160}px))` }}>{Content()}</div>
       </section>
@@ -770,7 +797,7 @@ export default function DesktopApp() {
                 {inner}
               </a>
             ) : (
-              <button key={icon.label} onClick={() => icon.win && openWin(icon.win)} className={cls}>
+              <button key={icon.label} onClick={() => icon.win && toggleWin(icon.win)} className={cls}>
                 {inner}
               </button>
             );
@@ -786,7 +813,7 @@ export default function DesktopApp() {
           <button
             key={app.label}
             title={app.label}
-            onClick={() => app.win && openWin(app.win)}
+            onClick={() => app.win && toggleWin(app.win)}
             className="group relative flex flex-col items-center"
           >
             <span
