@@ -20,7 +20,6 @@ export const toolbox: ToolboxCategory[] = [
   {
     emoji: '🤖', name: 'AI 效率',
     tools: [
-      { name: 'PPT Master', desc: '文档/网址转真正可编辑的原生 PPT', url: 'https://ppt-master-weiyi.netlify.app/', mine: true },
       { name: 'PDFMathTranslate', desc: 'PDF 论文一键翻译，公式表格不乱码', url: 'https://github.com/PDFMathTranslate/PDFMathTranslate' },
       { name: 'ppt-master', desc: '输入文档或主题，AI 生成原生 PPT', url: 'https://github.com/hugohe3/ppt-master' },
       { name: 'OfficeCLI', desc: '命令行里的 Office 套件，极客范', url: 'https://github.com/iOfficeAI/OfficeCLI' },

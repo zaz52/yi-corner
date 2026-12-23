@@ -28,19 +28,6 @@
     "hidden": true
   },
   {
-    "desc": "把 PDF、DOCX、URL 或 Markdown 转成真正可编辑的 PowerPoint，保留原生形状、图表、讲稿和模板风格。",
-    "featured": true,
-    "github": null,
-    "href": "https://ppt-master-weiyi.netlify.app/",
-    "name": "PPT Master",
-    "tags": [
-      "AI 文档",
-      "PPTX",
-      "可编辑"
-    ],
-    "type": "AI 原生 PPTX 生成器"
-  },
-  {
     "desc": "面向老年健康管理的移动端体验，整合饮水、睡眠、心率、药箱、语音、电台、AI 晨报和报告分析入口。",
     "featured": true,
     "github": null,
@@ -53,19 +40,6 @@
     ],
     "type": "长辈健康关怀小程序界面",
     "hidden": true
-  },
-  {
-    "desc": "沉淀学习资源、设计素材、工具文件和项目资料的云端入口，方便集中整理、检索和分享。",
-    "featured": false,
-    "github": null,
-    "href": "https://pan.quark.cn/s/bc839cf401af#/list/share",
-    "name": "虚拟资源库",
-    "tags": [
-      "资料库",
-      "素材整理",
-      "云端分享"
-    ],
-    "type": "学习资料与素材集合"
   },
   {
     "desc": "本站——基于 React + Tailwind 的个人网站，灵动流体浅色 UI 与 60fps 微交互设计系统。",
