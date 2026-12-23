@@ -21,11 +21,9 @@ export const toolbox: ToolboxCategory[] = [
     emoji: '🤖', name: 'AI 效率',
     tools: [
       { name: 'PPT Master', desc: '文档/网址转真正可编辑的原生 PPT', url: 'https://ppt-master-weiyi.netlify.app/', mine: true },
-      { name: 'PDD 电商图片工作流', desc: '商品主图/Banner/详情页 AI 生成', url: 'https://github.com/zaz52/pdd-ecommerce-workflow', mine: true },
       { name: 'PDFMathTranslate', desc: 'PDF 论文一键翻译，公式表格不乱码', url: 'https://github.com/PDFMathTranslate/PDFMathTranslate' },
       { name: 'ppt-master', desc: '输入文档或主题，AI 生成原生 PPT', url: 'https://github.com/hugohe3/ppt-master' },
       { name: 'OfficeCLI', desc: '命令行里的 Office 套件，极客范', url: 'https://github.com/iOfficeAI/OfficeCLI' },
-      { name: 'ChatGPT 中文调教指南', desc: '各种场景的提示词玩法，学让 AI 听话', url: 'https://github.com/PlexPt/awesome-chatgpt-prompts-zh' },
     ],
   },
   {
