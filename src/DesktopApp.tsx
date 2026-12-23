@@ -610,6 +610,45 @@ export default function DesktopApp() {
   const clock = useClock();
   const mobile = useIsMobile();
   const [wallpaper, setWallpaper] = useState(0);
+  const [iconPos, setIconPos] = useState<Record<string, { x: number; y: number }>>(() => {
+    try {
+      return JSON.parse(localStorage.getItem('yi-icon-pos') || '{}');
+    } catch {
+      return {};
+    }
+  });
+  const iconDragRef = useRef<{ label: string; dx: number; dy: number; moved: boolean } | null>(null);
+  const suppressClickRef = useRef(false);
+
+  const onIconDown = (label: string) => (e: React.PointerEvent<HTMLElement>) => {
+    if (mobile || e.button !== 0) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    iconDragRef.current = { label, dx: e.clientX - rect.left, dy: e.clientY - rect.top, moved: false };
+    const move = (ev: PointerEvent) => {
+      const d = iconDragRef.current;
+      if (!d) return;
+      const x = Math.min(Math.max(ev.clientX - d.dx, 0), window.innerWidth - 84);
+      const y = Math.min(Math.max(ev.clientY - d.dy, 48), window.innerHeight - 110);
+      if (Math.abs(ev.clientX - (rect.left + d.dx)) + Math.abs(ev.clientY - (rect.top + d.dy)) > 6) d.moved = true;
+      if (d.moved) setIconPos((p) => ({ ...p, [d.label]: { x, y } }));
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      const d = iconDragRef.current;
+      iconDragRef.current = null;
+      if (d?.moved) {
+        suppressClickRef.current = true;
+        setTimeout(() => (suppressClickRef.current = false), 50);
+        setIconPos((p) => {
+          localStorage.setItem('yi-icon-pos', JSON.stringify(p));
+          return p;
+        });
+      }
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
   const [open, setOpen] = useState<Record<WinId, boolean>>({
     about: true, cinema: true, projects: true, toolbox: false, stars: false,
     music: false, games: false, guestbook: false, trash: false, downloads: false,
@@ -790,32 +829,61 @@ export default function DesktopApp() {
 
       {/* 桌面区 */}
       <main className={`relative ${mobile ? 'pt-14 pb-32' : 'h-screen overflow-hidden pt-11'}`}>
-        {/* 桌面图标 */}
+        {/* 桌面图标（桌面端可拖动，位置记住） */}
         <div
           className={
             mobile
               ? 'mx-3 mb-5 grid grid-cols-[repeat(4,minmax(0,1fr))] gap-2 rounded-3xl bg-white/10 p-4 backdrop-blur-md'
-              : 'absolute right-5 top-16 z-[1] flex w-24 flex-col items-center gap-5'
+              : 'absolute inset-0 z-[1]'
           }
         >
-          {DESKTOP_ICONS.map((icon) => {
+          {DESKTOP_ICONS.map((icon, idx) => {
             const inner = (
               <>
-                <span className="block text-[40px] leading-none drop-shadow-[0_8px_14px_rgba(0,0,0,0.35)] transition-transform group-hover:scale-110">
+                <span className="pointer-events-none block text-[40px] leading-none drop-shadow-[0_8px_14px_rgba(0,0,0,0.35)] transition-transform group-hover:scale-110">
                   {icon.emoji}
                 </span>
-                <span className="mt-1.5 block text-[12px] font-extrabold leading-tight text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.5)]">
+                <span className="pointer-events-none mt-1.5 block text-[12px] font-extrabold leading-tight text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.5)]">
                   {icon.label}
                 </span>
               </>
             );
-            const cls = 'group w-[76px] rounded-2xl px-1 py-2 text-center transition hover:bg-white/15';
+            const cls =
+              'group w-[76px] touch-none select-none rounded-2xl px-1 py-2 text-center transition hover:bg-white/15 ' +
+              (mobile ? '' : 'absolute cursor-grab active:cursor-grabbing');
+            const style = mobile
+              ? undefined
+              : iconPos[icon.label]
+                ? { left: iconPos[icon.label].x, top: iconPos[icon.label].y }
+                : { right: 20, top: 64 + idx * 98 };
+            const guard = (e: React.MouseEvent) => {
+              if (suppressClickRef.current) e.preventDefault();
+            };
             return icon.href ? (
-              <a key={icon.label} href={icon.href} target="_blank" rel="noreferrer" className={cls}>
+              <a
+                key={icon.label}
+                href={icon.href}
+                target="_blank"
+                rel="noreferrer"
+                className={cls}
+                style={style}
+                draggable={false}
+                onPointerDown={onIconDown(icon.label)}
+                onClick={guard}
+              >
                 {inner}
               </a>
             ) : (
-              <button key={icon.label} onClick={() => icon.win && toggleWin(icon.win)} className={cls}>
+              <button
+                key={icon.label}
+                onClick={(e) => {
+                  guard(e);
+                  if (!suppressClickRef.current) icon.win && toggleWin(icon.win);
+                }}
+                className={cls}
+                style={style}
+                onPointerDown={onIconDown(icon.label)}
+              >
                 {inner}
               </button>
             );
