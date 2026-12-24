@@ -43,6 +43,7 @@ const DESKTOP_ICONS: { emoji: string; label: string; href?: string; win?: WinId 
   { emoji: '🎬', label: '唯影导航', href: 'https://nav.weiyi.indevs.in/' },
   { emoji: '🎵', label: '无损音乐', href: 'https://flac.music.hi.cn/' },
   { emoji: '☕', label: '懒大王造物局', href: 'https://web3.coffee/lyy' },
+  { emoji: '📝', label: '提示词聚合站', href: 'https://prompt.lyyhome.cv/' },
   { emoji: '📂', label: '我的作品', win: 'projects' },
   { emoji: '🧰', label: '工具箱', win: 'toolbox' },
   { emoji: '⭐', label: 'GitHub 收藏', win: 'stars' },
