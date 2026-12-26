@@ -19,7 +19,11 @@ const SITES = [
   { emoji: '🎵', name: '无损音乐', url: 'https://flac.music.hi.cn/', domain: 'flac.music.hi.cn', desc: '无损音乐下载站。' },
 ];
 
-type Section = 'home' | 'projects' | 'toolbox' | 'github' | 'downloads' | 'music' | 'guestbook' | 'trash';
+const SIDEBAR_SITES = [
+  { emoji: '🏪', name: 'AI 代充小店', url: 'https://999.lsrai.shop/', domain: '999.lsrai.shop', desc: '' },
+  ...SITES.filter((x) => x.domain !== 'weiyi.indevs.in').slice(0, 5),
+];
+type Section = 'home' | 'embed' | 'projects' | 'toolbox' | 'github' | 'downloads' | 'music' | 'guestbook' | 'trash';
 const NAV: { id: Section; emoji: string; label: string }[] = [
   { id: 'home', emoji: '🏠', label: '首页' },
   { id: 'projects', emoji: '📂', label: '作品' },
@@ -177,6 +181,8 @@ export default function DocsApp() {
   });
   const [dark, setDark] = useState(() => localStorage.getItem('yi-theme') === 'dark');
   const [query, setQuery] = useState('');
+  const [embed, setEmbed] = useState(SIDEBAR_SITES[0]);
+  const openEmbed = (site: (typeof SIDEBAR_SITES)[number]) => { setEmbed(site); setSection('embed'); window.scrollTo(0, 0); };
   useEffect(() => { localStorage.setItem('yi-theme', dark ? 'dark' : 'light'); }, [dark]);
   const go = (s: Section) => { setSection(s); location.hash = s; window.scrollTo(0, 0); };
 
@@ -222,8 +228,8 @@ export default function DocsApp() {
             </div>
           ))}
           <h3 className="sec">站点直达</h3>
-          {SITES.slice(0, 6).map((s) => (
-            <a key={s.url} className="navitem" href={s.url} target="_blank" rel="noreferrer"><span>{s.emoji}</span>{s.name}</a>
+          {SIDEBAR_SITES.map((s) => (
+            <div key={s.url} className={`navitem${section === 'embed' && embed.url === s.url ? ' on' : ''}`} onClick={() => openEmbed(s)}><span>{s.emoji}</span>{s.name}</div>
           ))}
           <h3 className="sec">联系</h3>
           {contacts.map((c) => (
@@ -256,6 +262,20 @@ export default function DocsApp() {
               </div>
               {SITES.map((s) => <SiteRow key={s.url} s={s} />)}
             </>
+          )}
+          {section === 'embed' && (
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '16px 22px', borderRadius: 18, background: 'linear-gradient(120deg,#6366f1,#8b5cf6 55%,#ec4899)', color: '#fff', flexWrap: 'wrap', boxShadow: '0 14px 34px rgba(139,92,246,.35)' }}>
+                <span style={{ fontSize: 30 }}>{embed.emoji}</span>
+                <span style={{ flex: 1, minWidth: 180 }}>
+                  <b style={{ fontSize: 20, display: 'block' }}>{embed.name}</b>
+                  <span style={{ opacity: 0.9, fontSize: 13.5 }}>{embed.domain} · 正在站内预览</span>
+                </span>
+                <a href={embed.url} target="_blank" rel="noreferrer" style={{ background: '#fff', color: '#7c3aed', fontWeight: 800, padding: '10px 22px', borderRadius: 99, fontSize: 14.5 }}>打开原站 ↗</a>
+              </div>
+              <iframe key={embed.url} src={embed.url} title={embed.name} style={{ width: '100%', height: 'calc(100vh - 210px)', minHeight: 520, border: '1px solid var(--line)', borderRadius: 18, marginTop: 16, background: '#fff' }} />
+              <p style={{ color: 'var(--faint)', fontSize: 13, marginTop: 10 }}>如果下面空白或打不开，是对方站点禁止内嵌，点上面「打开原站」直达。</p>
+            </div>
           )}
           {section === 'projects' && (
             <>
