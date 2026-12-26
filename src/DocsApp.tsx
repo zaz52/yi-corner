@@ -8,7 +8,6 @@ import { downloads, officialRepos, DOWNLOAD_BASE } from './data/downloads';
 import contacts from './data/contacts.json';
 
 const SITES = [
-  { emoji: '🏪', name: 'AI 代充小店', url: 'https://999.lsrai.shop/', domain: '999.lsrai.shop', desc: 'ChatGPT / Gemini / X 会员代充与成品号。' },
   { emoji: '📝', name: '提示词聚合站', url: 'https://prompt.lyyhome.cv/', domain: 'prompt.lyyhome.cv', desc: '21,060 条做图 / 做视频 / 文字提示词，每条带效果图，每日更新。' },
   { emoji: '🧍', name: 'AI 角色参考 Pose', url: 'https://pose.lyyhome.cv/', domain: 'pose.lyyhome.cv', desc: '1,000 角色卡 · 1,439 姿势 · 3,224 服装，带站内生图与 MCP 调用。' },
   { emoji: '🔥', name: '懒大王爆款实验室', url: 'https://topic.lyyhome.cv/', domain: 'topic.lyyhome.cv', desc: '找对标、拆爆款、出选题、自动封面，谁打开都能用。' },
@@ -242,8 +241,16 @@ export default function DocsApp() {
           {section === 'home' && (
             <>
               {head('你好，我是懒羊羊', '专注 AI 工具与独立产品开发，持续建造、持续上线。在 X（@ailyy888）分享 AI 动态、免费资源与产品进展。下面是我造的站，全部免费，点开就能用。')}
+              <a href="https://999.lsrai.shop/" target="_blank" rel="noreferrer" style={{ display: 'flex', alignItems: 'center', gap: 20, margin: '24px 0 6px', padding: '24px 28px', borderRadius: 22, background: 'linear-gradient(120deg,#f59e0b,#ef4444 55%,#8b5cf6)', color: '#fff', boxShadow: '0 18px 40px rgba(239,68,68,.35)', flexWrap: 'wrap' }}>
+                <span style={{ fontSize: 46 }}>🏪</span>
+                <span style={{ flex: 1, minWidth: 220 }}>
+                  <b style={{ fontSize: 24, display: 'block' }}>AI 代充小店</b>
+                  <span style={{ opacity: 0.92, fontSize: 14.5 }}>ChatGPT / Gemini / X 会员代充与成品号 · 999.lsrai.shop</span>
+                </span>
+                <span style={{ background: '#fff', color: '#dc2626', fontWeight: 800, padding: '11px 24px', borderRadius: 99, fontSize: 15 }}>立即购买 →</span>
+              </a>
               <div style={{ display: 'flex', gap: 34, margin: '22px 0 8px', flexWrap: 'wrap' }}>
-                {[[`${SITES.length}`, '在线站点'], [`${ghTotal}`, 'GitHub 收藏'], ['21,060', '提示词条目'], [`${defaultProjects.length}`, '公开作品']].map(([v, l]) => (
+                {[[`${SITES.length + 1}`, '在线站点'], [`${ghTotal}`, 'GitHub 收藏'], ['21,060', '提示词条目'], [`${defaultProjects.length}`, '公开作品']].map(([v, l]) => (
                   <div key={l}><div style={{ fontSize: 28, fontWeight: 800 }}>{v}</div><div style={{ color: 'var(--faint)', fontSize: 13, marginTop: 2 }}>{l}</div></div>
                 ))}
               </div>
