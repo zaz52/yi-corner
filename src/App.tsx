@@ -1,5 +1,5 @@
-import DesktopApp from './DesktopApp';
+import DocsApp from './DocsApp';
 
 export default function App() {
-  return <DesktopApp />;
+  return <DocsApp />;
 }
