@@ -32,9 +32,17 @@ const NAV: { id: Section; emoji: string; label: string }[] = [
 ];
 
 const CSS = `
-.docs{--bg:#fff;--side:#fafafa;--text:#111;--muted:#666;--faint:#999;--line:#eee;--hover:#f3f4f6;--accent:#2563eb;--card:#fff}
-.docs.dark{--bg:#0f1115;--side:#14171d;--text:#eceef2;--muted:#a6adbb;--faint:#6b7280;--line:#232833;--hover:#1c212b;--accent:#6ea8fe;--card:#161a21}
-.docs{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.docs{--bg:transparent;--side:rgba(255,255,255,.45);--text:#221d33;--muted:#5b5470;--faint:#8a82a3;--line:rgba(255,255,255,.65);--hover:rgba(255,255,255,.55);--accent:#6d28d9;--card:rgba(255,255,255,.6)}
+.docs.dark{--bg:transparent;--side:rgba(20,18,36,.5);--text:#f0eef8;--muted:#b6b0cc;--faint:#7e7699;--line:rgba(255,255,255,.14);--hover:rgba(255,255,255,.1);--accent:#c4b5fd;--card:rgba(255,255,255,.08)}
+.docs{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;color:var(--text);min-height:100vh;background:linear-gradient(130deg,#fde8f1,#e3ecff 45%,#e2f7ec);background-attachment:fixed}
+.docs.dark{background:linear-gradient(130deg,#1b1030,#101a33 50%,#0c2420);background-attachment:fixed}
+.docs aside{backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5)}
+.docs main{background:rgba(255,255,255,.38);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5)}
+.docs.dark main{background:rgba(16,14,30,.42)}
+.docs .row{border:1px solid transparent}
+.docs a.row:hover{border-color:var(--line);box-shadow:0 10px 28px rgba(90,70,160,.12)}
+.docs .topbar{backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);background:rgba(255,255,255,.45)}
+.docs.dark .topbar{background:rgba(20,18,36,.5)}
 .docs a{color:inherit;text-decoration:none}
 .docs .layout{display:flex;max-width:1280px;margin:0 auto}
 .docs aside{width:264px;flex-shrink:0;border-right:1px solid var(--line);background:var(--side);padding:30px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
