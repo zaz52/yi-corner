@@ -8,12 +8,12 @@ import { downloads, officialRepos, DOWNLOAD_BASE } from './data/downloads';
 import contacts from './data/contacts.json';
 
 const SITES = [
+  { emoji: '🏪', name: 'AI 代充小店', url: 'https://999.lsrai.shop/', domain: '999.lsrai.shop', desc: 'ChatGPT / Gemini / X 会员代充与成品号。' },
   { emoji: '📝', name: '提示词聚合站', url: 'https://prompt.lyyhome.cv/', domain: 'prompt.lyyhome.cv', desc: '21,060 条做图 / 做视频 / 文字提示词，每条带效果图，每日更新。' },
   { emoji: '🧍', name: 'AI 角色参考 Pose', url: 'https://pose.lyyhome.cv/', domain: 'pose.lyyhome.cv', desc: '1,000 角色卡 · 1,439 姿势 · 3,224 服装，带站内生图与 MCP 调用。' },
   { emoji: '🔥', name: '懒大王爆款实验室', url: 'https://topic.lyyhome.cv/', domain: 'topic.lyyhome.cv', desc: '找对标、拆爆款、出选题、自动封面，谁打开都能用。' },
   { emoji: '🎬', name: '苍柏影院', url: 'https://weiyi.indevs.in/', domain: 'weiyi.indevs.in', desc: '在线影视站。' },
   { emoji: '🧭', name: '唯影导航', url: 'https://nav.weiyi.indevs.in/', domain: 'nav.weiyi.indevs.in', desc: '143 个影视平台聚合导航。' },
-  { emoji: '🏪', name: 'AI 代充小店', url: 'https://999.lsrai.shop/', domain: '999.lsrai.shop', desc: 'ChatGPT / Gemini / X 会员代充与成品号。' },
   { emoji: '🎄', name: '星愿圣诞树', url: 'https://tree.lyyhome.cv/', domain: 'tree.lyyhome.cv', desc: '手势粒子互动圣诞树。' },
   { emoji: '🎨', name: 'PS 素材库', url: 'https://ps.lyyhome.cv/', domain: 'ps.lyyhome.cv', desc: '615 条设计素材索引。' },
   { emoji: '🍎', name: '苹果共享 ID', url: 'https://id.qianyuwing.com/', domain: 'id.qianyuwing.com', desc: 'Apple ID 共享账号查询。' },
