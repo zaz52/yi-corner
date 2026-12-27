@@ -199,7 +199,7 @@ export default function DocsApp() {
 
   return (
     <div className={`docs${dark ? ' dark' : ''}`}>
-      <style>{CSS}</style>
+      <style>{CSS + '@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}.rise{animation:rise .6s cubic-bezier(.22,1,.36,1) both}'}</style>
       <div className="topbar">
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <img src={avatarImg} alt="懒羊羊" style={{ width: 38, height: 38, borderRadius: '50%', objectFit: 'cover' }} />
@@ -246,7 +246,11 @@ export default function DocsApp() {
         <main>
           {section === 'home' && (
             <>
-              {head('你好，我是懒羊羊', '专注 AI 工具与独立产品开发，持续建造、持续上线。在 X（@ailyy888）分享 AI 动态、免费资源与产品进展。下面是我造的站，全部免费，点开就能用。')}
+              <div className="rise" style={{ background: '#111', color: '#f5f0e6', borderRadius: 26, padding: '44px 42px 36px', boxShadow: '0 24px 54px rgba(0,0,0,.28)' }}>
+                <div style={{ color: '#ff5c1a', fontWeight: 800, letterSpacing: 3, fontSize: 13 }}>LAZY SHEEP · AI 产品建造者</div>
+                <h1 style={{ fontSize: 'clamp(44px,7vw,76px)', lineHeight: 1.05, fontWeight: 900, margin: '14px 0' }}>懒羊羊<br />造了<span style={{ color: '#ff5c1a' }}>十个站。</span></h1>
+                <p style={{ opacity: 0.78, fontSize: 16.5, lineHeight: 1.75, maxWidth: 620 }}>持续建造、持续上线。在 X（@ailyy888）分享 AI 动态、免费资源与产品进展。下面是我造的站，全部免费，点开就能用。</p>
+              </div>
               <a href="https://999.lsrai.shop/" target="_blank" rel="noreferrer" style={{ display: 'flex', alignItems: 'center', gap: 20, margin: '24px 0 6px', padding: '24px 28px', borderRadius: 22, background: 'linear-gradient(120deg,#f59e0b,#ef4444 55%,#8b5cf6)', color: '#fff', boxShadow: '0 18px 40px rgba(239,68,68,.35)', flexWrap: 'wrap' }}>
                 <span style={{ fontSize: 46 }}>🏪</span>
                 <span style={{ flex: 1, minWidth: 220 }}>
@@ -256,11 +260,11 @@ export default function DocsApp() {
                 <span style={{ background: '#fff', color: '#dc2626', fontWeight: 800, padding: '11px 24px', borderRadius: 99, fontSize: 15 }}>立即购买 →</span>
               </a>
               <div style={{ display: 'flex', gap: 34, margin: '22px 0 8px', flexWrap: 'wrap' }}>
-                {[[`${SITES.length + 1}`, '在线站点'], [`${ghTotal}`, 'GitHub 收藏'], ['21,060', '提示词条目'], [`${defaultProjects.length}`, '公开作品']].map(([v, l]) => (
+                {[[`${SITES.length + 1}`, '在线站点'], [`${ghTotal}`, 'GitHub 收藏'], ['21,109', '提示词条目'], [`${defaultProjects.length}`, '公开作品']].map(([v, l]) => (
                   <div key={l}><div style={{ fontSize: 28, fontWeight: 800 }}>{v}</div><div style={{ color: 'var(--faint)', fontSize: 13, marginTop: 2 }}>{l}</div></div>
                 ))}
               </div>
-              {SITES.map((s) => <SiteRow key={s.url} s={s} />)}
+              {SITES.map((s, i) => <div key={s.url} className="rise" style={{ animationDelay: `${i * 70}ms` }}><SiteRow s={s} /></div>)}
             </>
           )}
           {section === 'embed' && (
