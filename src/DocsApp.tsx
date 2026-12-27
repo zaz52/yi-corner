@@ -21,7 +21,7 @@ const SITES = [
 
 const SIDEBAR_SITES = [
   { emoji: '🏪', name: 'AI 代充小店', url: 'https://999.lsrai.shop/', domain: '999.lsrai.shop', desc: '' },
-  ...SITES.filter((x) => x.domain !== 'weiyi.indevs.in').slice(0, 5),
+  ...SITES.filter((x) => x.domain !== 'weiyi.indevs.in' && x.domain !== 'tree.lyyhome.cv').slice(0, 5),
 ];
 type Section = 'home' | 'embed' | 'projects' | 'toolbox' | 'github' | 'downloads' | 'music' | 'guestbook' | 'trash';
 const NAV: { id: Section; emoji: string; label: string }[] = [
