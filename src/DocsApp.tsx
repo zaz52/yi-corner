@@ -10,7 +10,7 @@ import contacts from './data/contacts.json';
 const SITES = [
   { emoji: '📝', name: '提示词聚合站', url: 'https://prompt.lyyhome.cv/', domain: 'prompt.lyyhome.cv', desc: '37,511 条做图 / 做视频 / 文字提示词，每条带效果图，每日更新。' },
   { emoji: '🧍', name: 'AI 角色参考 Pose', url: 'https://pose.lyyhome.cv/', domain: 'pose.lyyhome.cv', desc: '1,000 角色卡 · 1,439 姿势 · 3,224 服装，带站内生图与 MCP 调用。' },
-  { emoji: '📷', name: '随拍姿势 App', url: 'https://app.lyyhome.cv/', domain: 'app.lyyhome.cv', desc: '拍照姿势参考安卓 App，下载安装包。' },
+  { emoji: '📷', name: '随拍姿势', url: 'https://suipai.lyyhome.cv/', domain: 'suipai.lyyhome.cv', desc: '拍照姿势参考，相机按场景选姿、线稿跟着调整。网页版免安装，安卓版可离线跟拍。' },
   { emoji: '🔥', name: '懒大王爆款实验室', url: 'https://topic.lyyhome.cv/', domain: 'topic.lyyhome.cv', desc: '找对标、拆爆款、出选题、自动封面，谁打开都能用。' },
   { emoji: '🎬', name: '苍柏影院', url: 'https://weiyi.indevs.in/', domain: 'weiyi.indevs.in', desc: '在线影视站。' },
   { emoji: '🧭', name: '唯影导航', url: 'https://nav.weiyi.indevs.in/', domain: 'nav.weiyi.indevs.in', desc: '143 个影视平台聚合导航。' },
